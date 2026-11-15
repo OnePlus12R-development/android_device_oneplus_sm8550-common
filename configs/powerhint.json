@@ -34,7 +34,7 @@
       "Name": "CPULittleClusterDownRateLimit",
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us",
       "Values": [
-        "20000",
+        "0",
         "2000"
       ],
       "ResetOnInit": true
@@ -72,7 +72,7 @@
       "Name": "CPUBigClusterDownRateLimit",
       "Path": "/sys/devices/system/cpu/cpufreq/policy3/walt/down_rate_limit_us",
       "Values": [
-        "10000",
+        "0",
         "2000"
       ],
       "ResetOnInit": true
@@ -108,7 +108,7 @@
       "Name": "CPUBigPlusClusterDownRateLimit",
       "Path": "/sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us",
       "Values": [
-        "5000",
+        "0",
         "2000"
       ],
       "ResetOnInit": true
@@ -117,11 +117,10 @@
       "Name": "UclampTAMin",
       "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
       "Values": [
-        "0",
+        "50",
         "30",
-        "50"
+        "0"
       ],
-      "DefaultIndex": 0,
       "ResetOnInit": true
     },
     {
@@ -137,10 +136,9 @@
       "Name": "UclampFGMin",
       "Path": "/dev/cpuctl/foreground/cpu.uclamp.min",
       "Values": [
-        "0",
-        "50"
+        "50",
+        "0"
       ],
-      "DefaultIndex": 0,
       "ResetOnInit": true
     },
     {
@@ -194,16 +192,17 @@
       "Name": "GPUMaxFreq",
       "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/max_freq",
       "Values": [
+        "550000000",
         "680000000"
       ],
-      "DefaultIndex": 0,
       "ResetOnInit": true
     },
     {
       "Name": "GPUMinFreq",
       "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq",
       "Values": [
-        "475000000",
+        "680000000",
+        "401000000",
         "124800000"
       ],
       "ResetOnInit": true
@@ -320,6 +319,15 @@
       "ResetOnInit": true
     },
     {
+      "Name": "PMQoSCpuDmaLatency",
+      "Path": "/dev/cpu_dma_latency",
+      "Values": [
+        "44",
+        "1000"
+      ],
+      "HoldFd": true
+    },
+    {
       "Name": "PowerHALMainState",
       "Path": "vendor.powerhal.state",
       "Values": [
@@ -367,7 +375,7 @@
       "PowerHint": "SUSTAINED_PERFORMANCE",
       "Node": "GPUMaxFreq",
       "Duration": 0,
-      "Value": "680000000"
+      "Value": "550000000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -380,18 +388,6 @@
       "Node": "UclampTALatency",
       "Duration": 0,
       "Value": "1"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "SchedBusyHystNs",
-      "Duration": 0,
-      "Value": "99000000"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "SchedBusyHystEnableCPUs",
-      "Duration": 0,
-      "Value": "255"
     },
     {
       "PowerHint": "INTERACTION",
@@ -428,12 +424,6 @@
       "Node": "CPUBWHistMemory",
       "Duration": 0,
       "Value": "0"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUBWMinFreq",
-      "Duration": 0,
-      "Value": "1555000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -475,7 +465,7 @@
       "PowerHint": "INTERACTIVE",
       "Node": "CPULittleClusterDownRateLimit",
       "Duration": 0,
-      "Value": "20000"
+      "Value": "0"
     },
     {
       "PowerHint": "INTERACTIVE",
@@ -487,7 +477,7 @@
       "PowerHint": "INTERACTIVE",
       "Node": "CPUBigClusterDownRateLimit",
       "Duration": 0,
-      "Value": "10000"
+      "Value": "0"
     },
     {
       "PowerHint": "INTERACTIVE",
@@ -499,7 +489,7 @@
       "PowerHint": "INTERACTIVE",
       "Node": "CPUBigPlusClusterDownRateLimit",
       "Duration": 0,
-      "Value": "5000"
+      "Value": "0"
     },
     {
       "PowerHint": "INTERACTIVE",
@@ -616,6 +606,36 @@
       "Value": "10000"
     },
     {
+      "PowerHint": "LAUNCH",
+      "Node": "PMQoSCpuDmaLatency",
+      "Duration": 1500,
+      "Value": "44"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "CPUBigPlusClusterMinFreq",
+      "Duration": 0,
+      "Value": "9999999"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 0,
+      "Value": "9999999"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 0,
+      "Value": "9999999"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "GPUMinFreq",
+      "Duration": 0,
+      "Value": "680000000"
+    },
+    {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "PowerHALRenderingState",
       "Duration": 0,
@@ -625,7 +645,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "475000000"
+      "Value": "401000000"
     },
     {
       "PowerHint": "Flipendo",
