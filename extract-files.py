@@ -67,6 +67,10 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
 
+def lib_fixup_system_suffix(lib: str, partition: str, *args, **kwargs):
+    return f'{lib}_system' if partition == 'system_ext' else None
+
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
@@ -87,6 +91,7 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.imsrtpservice@3.0',
         'vendor.qti.imsrtpservice@3.1',
     ): lib_fixup_vendor_suffix,
+    'libaudiofoundation': lib_fixup_system_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
@@ -129,7 +134,7 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/etc/seccomp_policy/tcmd.policy': blob_fixup()
         .add_line_if_missing('lseek: 1'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
+        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V6-cpp.so'),
     'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
         .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
     'vendor/bin/hw/android.hardware.contexthub-service.qmi': blob_fixup()
@@ -148,6 +153,11 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('pipe2: 1'),
     'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
         .regex_replace(r'\s*<instance>software</instance>', ''),
+    (
+        'vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so',
+        'vendor/lib64/hw/android.hardware.bluetooth@1.1-impl-qti.so',
+    ): blob_fixup()
+        .replace_needed('libchrome.so', 'libchrome-v37.so'),
     'vendor/lib64/libcamera2ndk_vendor.so': blob_fixup()
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
