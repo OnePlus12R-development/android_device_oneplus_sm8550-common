@@ -71,6 +71,14 @@ def lib_fixup_system_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_system' if partition == 'system_ext' else None
 
 
+def lib_fixup_compat_suffix(lib: str, *args, **kwargs):
+    return f'{lib}_compat'
+
+
+def lib_fixup_platform_protobuf(lib: str, *args, **kwargs):
+    return lib.split('-6.33.5')[0]
+
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
@@ -92,6 +100,11 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.imsrtpservice@3.1',
     ): lib_fixup_vendor_suffix,
     'libaudiofoundation': lib_fixup_system_suffix,
+    (
+        'libprotobuf-cpp-full-6.33.5-absl20260526',
+        'libprotobuf-cpp-lite-6.33.5-absl20260526',
+    ): lib_fixup_platform_protobuf,
+    'vendor.oplus.hardware.subsys_radio-V2-ndk': lib_fixup_compat_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
@@ -107,7 +120,7 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('_ZN7android4base4TrimERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE'),
     'odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprint@2.1-service_uff': blob_fixup()
         .add_needed('libshims_aidl_fingerprint_v2.oplus.so'),
-    'odm/bin/hw/vendor.oplus.hardware.charger-V11-service': blob_fixup()
+    'odm/bin/hw/vendor.oplus.hardware.charger-V12-service': blob_fixup()
         .add_needed('libbase_shim.so'),
     'odm/etc/init/init.network.rc': blob_fixup()
         .regex_replace(r'/\* (Huo\.Chen@SYSTEM\.RF, 2024/09/06, Add for ICC) \*/', r'# \1'),
@@ -130,13 +143,11 @@ blob_fixups: blob_fixups_user_type = {
     'system/framework/WfdCommon.jar': blob_fixup()
         .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/bin/horae': blob_fixup()
-        .replace_needed('libprotobuf-cpp-lite.so', 'libprotobuf-cpp-lite-21.7.so'),
-    'system_ext/etc/seccomp_policy/tcmd.policy': blob_fixup()
-        .add_line_if_missing('lseek: 1'),
+        .replace_needed('libprotobuf-cpp-lite-6.33.5.so', 'libprotobuf-cpp-lite-6.33.5-absl20260526.so'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V6-cpp.so'),
     'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
-        .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
+        .replace_needed('libprotobuf-cpp-full-6.33.5.so', 'libprotobuf-cpp-full-6.33.5-absl20260526.so'),
     'vendor/bin/hw/android.hardware.contexthub-service.qmi': blob_fixup()
         .replace_needed('libbase.so', 'libbase-v33.so'),
     ('vendor/bin/hw/android.hardware.security.keymint-service-qti', 'vendor/lib64/libqtikeymint.so'): blob_fixup()
